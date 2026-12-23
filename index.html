@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jhon, independent developer</title>
-<meta name="description" content="Websites, small software tools, games, spreadsheets and 3D models, built to a fixed price and tested before delivery.">
-<meta property="og:title" content="Jhon, independent developer"><meta property="og:description" content="Websites, small software tools, games, spreadsheets and 3D models, built to a fixed price and tested before delivery."><meta property="og:type" content="website">
+<meta name="description" content="Websites, spreadsheets and small software, built for a fixed price. Open the projects, use them, and get a price for yours.">
+<meta property="og:title" content="Jhon, independent developer"><meta property="og:description" content="Websites, spreadsheets and small software, built for a fixed price. Open the projects, use them, and get a price for yours."><meta property="og:type" content="website">
+<meta property="og:image" content="https://testzzu1-coder.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -13,28 +14,79 @@
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="dark"><header><div class="w bar"><a class="name" href="index.html">Jhon</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="#contact">Contact</a></nav></div></header>
-<div class="w hero"><div class="say"><h1>Software, websites and 3D, built and tested</h1><p>I design and build websites, Windows and Excel tools, Roblox games and 3D assets for businesses and creators worldwide. Every project comes with a fixed price, finished files and documented testing.</p>
-<div class="act"><button class="btn" id="roar" type="button">Make it roar</button><small id="roar-note">Loads a live 3D model with sound, about 5 MB.</small></div></div>
-<div class="stage" id="stage"><img src="img/hero.webp" width="1500" height="1300" alt="3D dinosaur skeleton standing in a dark studio"></div></div></div>
+<div class="dark top">
+<header class="w bar"><a class="name" href="index.html"><svg viewBox="84 76 226 258" width="24" height="27" aria-hidden="true"><path d="M236 84H303L259 262C248 306 219 326 186 326C151 326 128 306 114 274L94 226H160L173 256C178 267 188 266 191 254Z" fill="#e8cfa6"/></svg>Jhon</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#services">Prices</a><a class="hidesm" href="#how">How it works</a><a class="navbtn" href="#contact">Contact</a></nav></header>
+<div class="w hero"><h1>Websites, spreadsheets and small software, built for a fixed price</h1>
+<div class="say"><p>I’m Jhon, an independent developer. Tell me what you need, and I’ll reply with a price, a delivery date and a list of what’s included.</p>
+<div class="act"><a class="btn" href="#contact">Get a fixed price</a><a class="more" href="#work">See the work</a></div></div></div>
+<div class="wall" aria-label="Three projects you can open">
+<a class="s1" href="demos/bike-shop/index.html"><img src="img/bike.jpg" width="1440" height="1080" alt="Bike repair website: a drawn bike with the back wheel marked, beside a repair ticket for £74" ><span>Open the repair shop site</span></a>
+<a class="s2" href="demos/workshop-board/index.html"><img src="img/board_phone.jpg" width="780" height="1688" alt="Workshop day board on a phone, showing two bikes that will be late" ><span>Open the workshop board</span></a>
+<a class="s3" href="demos/hosting-website/index.html#order"><img src="img/invoice.jpg" width="1200" height="732" alt="Order form beside a draft invoice with address, discount and total" ><span>Open the order form</span></a>
+</div></div>
+
 <main id="main">
-<section class="pad" id="work"><div class="w"><h2>Selected projects</h2><p class="intro">Nine complete builds, from an invoice-led hosting website to an animated dinosaur. Each case study covers the task, the result and the testing.</p>
-<article class="lead"><a class="shot" href="work/slime-bounty.html" tabindex="-1" aria-hidden="true"><img src="img/game.jpg" width="1200" height="529" alt="" loading="lazy"></a><div><h3><a href="work/slime-bounty.html">Slime Bounty, a Roblox game</a></h3><p>An incremental game with bosses, upgrades, challenges and a rebirth bonus. The server keeps every number.</p><p>22 of 22 rule checks passed.</p><a class="go" href="work/slime-bounty.html" aria-label="Read the case study: Slime Bounty, a Roblox game">Read the case study</a></div></article>
-<article class="lead flip"><a class="shot" href="work/coloring-book-maker.html" tabindex="-1" aria-hidden="true"><img src="img/book.jpg" width="1200" height="750" alt="" loading="lazy"></a><div><h3><a href="work/coloring-book-maker.html">Photo to coloring book</a></h3><p>A web page that turns family photos into a print-ready coloring book, without uploading them.</p><p>Print PDF, 8.75 × 11.25 in at 300 dpi.</p><a class="go" href="work/coloring-book-maker.html" aria-label="Read the case study: Photo to coloring book">Read the case study</a><br><a class="go" href="demos/coloring-book/index.html">Try the live demo</a></div></article>
-<ul class="rows"><li><a class="shot" href="work/dinosaur-animation.html" tabindex="-1" aria-hidden="true"><img src="img/dino.jpg" width="1280" height="720" alt="" loading="lazy"></a><div><h3><a href="work/dinosaur-animation.html">Roaring dinosaur skeleton</a></h3><p>An animated, textured 3D skeleton with its own sound, ready for a game engine or an AR scene.</p></div><p class="fact">4-second animation, 18 bones, 69,556 triangles</p></li><li><a class="shot" href="work/hosting-website.html" tabindex="-1" aria-hidden="true"><img src="img/hosting.jpg" width="1200" height="750" alt="" loading="lazy"></a><div><h3><a href="work/hosting-website.html">Hosting website with invoice requests</a></h3><p>Visitors pick a server and watch their draft invoice fill in. The owner edits prices in one list.</p></div><p class="fact">21 of 21 totals correct</p></li><li><a class="shot" href="work/number-list-cleaner.html" tabindex="-1" aria-hidden="true"><img src="img/numbers.jpg" width="825" height="932" alt="" loading="lazy"></a><div><h3><a href="work/number-list-cleaner.html">Number list cleaner</a></h3><p>A small Windows program that removes duplicates from huge Excel and CSV lists and splits the result.</p></div><p class="fact">3 million rows in about 1 second</p></li><li><a class="shot" href="work/pdf-to-excel.html" tabindex="-1" aria-hidden="true"><img src="img/pdf.jpg" width="1200" height="510" alt="" loading="lazy"></a><div><h3><a href="work/pdf-to-excel.html">PDF tables to Excel</a></h3><p>Reads tables from a PDF and puts each page on its own Excel sheet, with titles and notes.</p></div><p class="fact">327 of 327 test cells correct</p></li><li><a class="shot" href="work/maintenance-tracker.html" tabindex="-1" aria-hidden="true"><img src="img/tracker.jpg" width="1200" height="223" alt="" loading="lazy"></a><div><h3><a href="work/maintenance-tracker.html">Maintenance tracker in Excel</a></h3><p>Due dates, days left and status update by themselves. Faults carry priorities, notes and parts.</p></div><p class="fact">No macros</p></li><li><a class="shot" href="work/snap-lid-box.html" tabindex="-1" aria-hidden="true"><img src="img/box.jpg" width="1200" height="771" alt="" loading="lazy"></a><div><h3><a href="work/snap-lid-box.html">Snap-lid deck box</a></h3><p>A 3D-printable card box with a sliding fit and a snap-on lid. Three numbers resize it.</p></div><p class="fact">0.30 mm gap on every side</p></li><li><a class="shot" href="work/moss-turtle.html" tabindex="-1" aria-hidden="true"><img src="img/turtle.jpg" width="1200" height="857" alt="" loading="lazy"></a><div><h3><a href="work/moss-turtle.html">Moss turtle</a></h3><p>A low-poly creature for games, with one material and one tiny texture.</p></div><p class="fact">972 triangles</p></li></ul></div></section>
-<section class="pad serv" id="services"><div class="w"><h2>Services</h2><dl>
-<div><dt>Website design and development</dt><dd>New sites, landing pages, order forms and full redesigns that work on every screen size.</dd></div>
-<div><dt>Interface design</dt><dd>Clear, usable screens for web, desktop and phone, taken from first layout to working product.</dd></div>
-<div><dt>Windows tools and automation</dt><dd>C# and Python programs that clean data, convert files or replace a repeated manual job.</dd></div>
-<div><dt>Excel automation</dt><dd>Trackers, calculators and reports that update themselves, plus PDF tables converted to Excel.</dd></div>
-<div><dt>Roblox development</dt><dd>Complete game systems in Luau: progression, shops, interfaces and secure server code.</dd></div>
-<div><dt>3D modeling and animation</dt><dd>Game assets, printable parts, product pictures and short animations in the formats you use.</dd></div>
-</dl>
-<p class="after">You describe the job, and I reply with a fixed price, a delivery date and a list of what’s included. You see an early version while changes are still easy. At the end you get the finished files, the source and a note of what I tested.</p></div></section>
+<section class="w intro" id="work"><h2>Open it, use it, try to break it</h2><p>I set these projects myself, so there are no client names here. Each one is finished: you can use it in your browser, download it or read the code.</p></section>
+
+<section class="panels w" aria-label="Featured projects">
+<article class="panel pink" id="p-bike-repair-website"><div class="ptext"><h3>Customers tap the broken part and see the price</h3><p>For a repair shop that gets the same two questions all day: how much, and when? The page prices 24 repairs, charges shared labour once and offers real drop-off days.</p><div class="act"><a class="btn" href="demos/bike-shop/index.html">Open the site</a><a class="more" href="work/bike-repair-website.html">How it was built</a></div></div><a class="pimg" href="demos/bike-shop/index.html" tabindex="-1" aria-hidden="true"><img src="img/bike.jpg" width="1440" height="1080" alt="" loading="lazy"></a></article>
+<article class="panel blue" id="p-workshop-board"><div class="ptext"><h3>A day board that shows who will end up waiting</h3><p>Extra work turns up in the middle of a repair. Before the mechanic saves it, the board shows which customers it delays and suggests a fix. Designed for a tablet, with its own phone layout.</p><div class="act"><a class="btn" href="demos/workshop-board/index.html">Open the prototype</a><a class="more" href="work/workshop-board.html">How it was built</a></div></div><a class="pimg" href="demos/workshop-board/index.html" tabindex="-1" aria-hidden="true"><img src="img/board_clean.jpg" width="1800" height="1000" alt="" loading="lazy"></a></article>
+<article class="panel grey" id="p-hosting-website"><div class="ptext"><h3>The invoice fills in while the customer orders</h3><p>For a company whose customers pay by bank transfer. They choose a server and see the draft invoice with address, discount and total before they send anything. The owner edits prices in one list.</p><div class="act"><a class="btn" href="demos/hosting-website/index.html">Open the site</a><a class="more" href="work/hosting-website.html">How it was built</a></div></div><a class="pimg" href="demos/hosting-website/index.html" tabindex="-1" aria-hidden="true"><img src="img/hosting.jpg" width="1200" height="750" alt="" loading="lazy"></a></article>
+<article class="panel steel" id="p-number-list-cleaner"><div class="ptext"><h3>Three million rows, cleaned in under two seconds</h3><p>A Windows tool that merges huge number lists, removes duplicates and splits the result. Excel stops at about a million rows. This keeps going, and the lists never leave the computer.</p><div class="act"><a class="btn" href="demos/number-cleaner/index.html">Try it</a><a class="more" href="work/number-list-cleaner.html">How it was built</a></div></div><a class="pimg tall" href="demos/number-cleaner/index.html" tabindex="-1" aria-hidden="true"><img src="img/numbers.jpg" width="825" height="932" alt="" loading="lazy"></a></article>
+</section>
+
+<section class="w group" id="data"><h3>Spreadsheets and data</h3><ul class="rows">
+<li><a class="shot" href="work/pdf-to-excel.html" tabindex="-1" aria-hidden="true"><img src="img/pdf.jpg" width="1200" height="510" alt="" loading="lazy"></a><div><h4>PDF tables to Excel</h4><p>Reads the ruled lines on the page, so every value lands in the right cell. All 255 cells in the sample are correct.</p><div class="act"><a class="btn" href="downloads/sample_tables.xlsx" download>Get a sample result</a><a class="more" href="work/pdf-to-excel.html">How it was built</a></div></div></li>
+<li><a class="shot" href="work/maintenance-tracker.html" tabindex="-1" aria-hidden="true"><img src="img/tracker_sq.jpg" width="900" height="600" alt="" loading="lazy"></a><div><h4>Maintenance tracker</h4><p>Log a service once. The next date, days left and status update by themselves, without macros.</p><div class="act"><a class="btn" href="downloads/Maintenance_tracker.xlsx" download>Download the workbook</a><a class="more" href="work/maintenance-tracker.html">How it was built</a></div></div></li>
+<li><a class="shot" href="work/sales-report.html" tabindex="-1" aria-hidden="true"><img src="img/sales.jpg" width="1200" height="750" alt="" loading="lazy"></a><div><h4>Monthly sales report</h4><p>Turns a folder of messy exports into one clean Excel report, and lists every row it couldn’t use.</p><div class="act"><a class="btn" href="downloads/sample_sales_report.xlsx" download>Download a sample report</a><a class="more" href="work/sales-report.html">How it was built</a></div></div></li>
+<li><a class="shot" href="demos/coloring-book/index.html" tabindex="-1" aria-hidden="true"><img src="img/book.jpg" width="1200" height="750" alt="" loading="lazy"></a><div><h4>Photo to coloring book</h4><p>Turns family photos into a print-ready book in the browser. The photos never leave the device.</p><div class="act"><a class="btn" href="demos/coloring-book/index.html">Try it</a><a class="more" href="work/coloring-book-maker.html">How it was built</a></div></div></li>
+</ul></section>
+
+<section class="dark three" id="3d"><div class="w stagewrap"><div class="say3"><h3>Games and 3D</h3><p>The same care, with more teeth. This skeleton has 18 bones, a 4-second animation and its own roar.</p>
+<div class="act"><button class="btn" id="roar" type="button">Make it roar</button><a class="more" href="work/dinosaur-animation.html">How it was built</a></div><p class="note" id="roar-note">Loads a live 3D model with sound, about 5 MB.</p></div>
+<div class="stage" id="stage"><img src="img/hero.webp" width="1500" height="1300" alt="3D dinosaur skeleton standing in a dark studio" loading="lazy"></div></div>
+<div class="w group" id="roblox"><ul class="rows">
+<li><a class="shot" href="demos/slime-bounty/index.html" tabindex="-1" aria-hidden="true"><img src="img/game.jpg" width="1200" height="529" alt="" loading="lazy"></a><div><h4>Slime Bounty, a Roblox game</h4><p>Bosses, upgrades, challenges and rebirth. The server owns every number, so players can’t cheat the economy.</p><div class="act"><a class="btn" href="demos/slime-bounty/index.html">Play it</a><a class="more" href="work/slime-bounty.html">How it was built</a></div></div></li>
+<li><a class="shot" href="demos/box/index.html" tabindex="-1" aria-hidden="true"><img src="img/box.jpg" width="1200" height="771" alt="" loading="lazy"></a><div><h4>Snap-lid card box</h4><p>A 3D-printable box that resizes from three numbers and gives you files ready to slice.</p><div class="act"><a class="btn" href="demos/box/index.html">Resize it</a><a class="more" href="work/snap-lid-box.html">How it was built</a></div></div></li>
+
+<li><a class="shot" href="demos/turtle/index.html" tabindex="-1" aria-hidden="true"><img src="img/turtle.jpg" width="1200" height="857" alt="" loading="lazy"></a><div><h4>Moss turtle</h4><p>A game creature light enough for mobile, with one material and one small texture.</p><div class="act"><a class="btn" href="demos/turtle/index.html">Turn it around</a><a class="more" href="work/moss-turtle.html">How it was built</a></div></div></li>
+</ul></div></section>
+
+<section class="w serv" id="services"><h2>Services and starting prices</h2>
+<table><caption class="vh">Starting prices for each service</caption><tbody>
+<tr><th scope="row">One-page website</th><td class="from">from $120</td><td>One custom page with up to five sections and two rounds of changes, in about 5 days. <a href="demos/bike-shop/index.html">See an example</a></td></tr>
+<tr><th scope="row">Page with an order or quote form</th><td class="from">from $190</td><td>Up to eight sections and a form that adds up the price, in about 7 days. <a href="demos/hosting-website/index.html">See an example</a></td></tr>
+<tr><th scope="row">Small website or redesign</th><td class="from">from $320</td><td>Up to four linked pages and one form, in about 10 days.</td></tr>
+<tr><th scope="row">Excel tracker or report</th><td class="from">from $60</td><td>One input sheet and a summary that updates itself, in about 3 days. <a href="work/maintenance-tracker.html">See an example</a></td></tr>
+<tr><th scope="row">Windows or Python tool</th><td class="from">from $150</td><td>One clearly defined job, such as cleaning a list or converting a file, in about 7 days. <a href="work/sales-report.html">See an example</a></td></tr>
+<tr><th scope="row">Roblox system or 3D model</th><td class="from">from $60</td><td>One defined system in Luau, or one model with its source files. <a href="#3d">See examples</a></td></tr>
+</tbody></table>
+<p class="after">You get the final price before any work starts. It changes only if the job changes, and we agree on that first.</p></section>
+
+<section class="w how" id="how"><h2>How a project runs</h2><ol>
+<li><h3>You describe the job</h3><p>A few sentences and any example files are enough.</p></li>
+<li><h3>You get a fixed offer</h3><p>Price, delivery date and a list of exactly what’s included.</p></li>
+<li><h3>You see an early version</h3><p>Early enough that changes are still easy.</p></li>
+<li><h3>You get the finished files</h3><p>With the source, and a short note of what was tested.</p></li></ol></section>
+
+<section class="check"><div class="w"><h2>Check my work yourself</h2><div class="cols">
+<div><h3>Use it</h3><p>Every “Try it” button on this page opens the real thing, in your browser.</p><p><a href="#work">Pick a project</a></p></div>
+<div><h3>Compare it</h3><p>Download a PDF with ruled tables and the Excel file my program made from it.</p><p><a href="downloads/sample_tables.pdf" download>Sample PDF</a> and <a href="downloads/sample_tables.xlsx" download>Excel result</a></p></div>
+<div><h3>Read it</h3><p>The code for five of the projects is public, with build instructions.</p><p><a href="https://github.com/testzzu1-coder">Code on GitHub</a></p></div></div></div></section>
+
+<section class="w faq"><h2>Before you ask</h2>
+<details><summary>How do payments work?</summary><p>Through Contra, a freelance platform. You pay into the project there, and the money is released when you approve the work. Contra adds its own fee, which you see before you pay.</p></details>
+<details><summary>What if I want changes?</summary><p>Two rounds are included for websites and one for spreadsheets and tools. Fixing a mistake of mine is always free.</p></details>
+<details><summary>Who owns the result?</summary><p>You do, once it’s paid for. You get the finished files and the source.</p></details>
+<details><summary>What do you need to start?</summary><p>For a website: your text, photos and an example of a site you like. For a spreadsheet or tool: a sample file with private data removed, and the result you want from it.</p></details>
+<details><summary>Can you work with my existing site or file?</summary><p>Yes. Send a link or a copy, and I’ll tell you what can be kept and what it costs to change.</p></details></section>
 </main>
 <footer class="dark" id="contact"><div class="w"><h2>Tell me what you need built</h2>
-<p>Reply to the message or profile that brought you here. Include a short description, any example files and your deadline. You’ll get a fixed price and a list of exactly what’s included.</p>
-<p>The projects on this site are self-initiated. You can also <a href="Portfolio.pdf">open the portfolio as a PDF</a> or <a href="https://github.com/testzzu1-coder">read the code on GitHub</a>.</p></div></footer>
+<p>Send a short description, any example files and your deadline. You’ll get a fixed price and a list of exactly what’s included.</p>
+<div class="act"><a class="btn" href="https://contra.com/jhonbuilds">Message me on Contra</a><span class="addr">contra.com/jhonbuilds</span></div>
+<blockquote><p>“We’re a small garage and need a page with our prices and opening hours. We have a logo and photos. Could it be ready by the 15th?”</p><p>That’s enough for me to send you a price.</p></blockquote>
+<p class="foot"><a href="index.html">Home</a><a href="https://github.com/testzzu1-coder">Code on GitHub</a><a href="Portfolio.pdf">Portfolio as PDF</a></p></div></footer>
 <script src="assets/site.js"></script>
 </body>
 </html>

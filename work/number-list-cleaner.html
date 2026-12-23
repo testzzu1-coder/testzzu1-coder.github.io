@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number list cleaner: case study</title>
+<meta name="description" content="A small Windows program that removes duplicates from huge Excel and CSV lists and splits the result.">
+<meta property="og:title" content="Number list cleaner: case study"><meta property="og:description" content="A small Windows program that removes duplicates from huge Excel and CSV lists and splits the result."><meta property="og:type" content="website">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="dark"><header><div class="w bar"><a class="name" href="../index.html">Jhon</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="#contact">Contact</a></nav></div></header><div class="w top"><h1>Cleaning millions of rows in about a second</h1><p>Excel slows down long before a list reaches a million rows. This 28 KB program reads several files at once, removes duplicates, checks a discard list and splits the result into files of any size.</p></div></div>
+<main id="main"><div class="w"><div class="media slim"><figure><img src="../img/numbers.jpg" width="825" height="932" alt="Number Tool window with files, options and a result summary"><figcaption>Counts are from my test files.</figcaption></figure></div>
+<div class="body"><div><h2>The task</h2><p>Merge several long number lists, remove repeats and blocked entries, and save the result in equal parts, on an ordinary office PC with nothing to install.</p><h2>What I built</h2><ul><li>Reads Excel and CSV files, even without Excel installed</li><li>Removes duplicates across all files at once</li><li>Skips every number on a discard list</li><li>Splits the output by the row limit you choose</li><li>Stays sharp and correctly laid out on high-resolution screens</li></ul><h2>How I checked it</h2><p>I ran 3 million rows on my own PC in about one second and compared the counts with the known contents of the test files.</p><h2>Limits</h2><p>Windows only. Speed depends on the computer and on the file type.</p></div>
+<aside aria-label="Project facts"><dl><div><dt>Type</dt><dd>Own sample project</dd></div><div><dt>Files</dt><dd>One 28 KB program and its source</dd></div><div><dt>Tools</dt><dd>C#</dd></div><div><dt>Privacy</dt><dd>Files never leave the computer</dd></div></dl></aside></div>
+<div class="next"><a href="../index.html#work">All projects</a><a href="pdf-to-excel.html">Next: PDF tables to Excel</a></div></div></main>
+<footer class="dark" id="contact"><div class="w"><h2>Tell me what you need built</h2>
+<p>Reply to the message or profile that brought you here. Include a short description, any example files and your deadline. You’ll get a fixed price and a list of exactly what’s included.</p>
+<p>I’m a new freelancer. I build with AI tools, mainly Claude Code, and test everything before delivery. The projects here are my own samples, not client work.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moss turtle, 3D viewer</title>
+<meta name="description" content="Turn the low-poly moss turtle around and look at its mesh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 19H5z' fill='%234d8a35'/%3E%3Cpath d='M14 22h4v7h-4z' fill='%236b442f'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--paper:#edf1f2;--ink:#13212a;--soft:#4a5c66;--deep:#0b1318;--steel:#1b5878;--bone:#e8cfa6;--line:rgb(19 33 42/.2)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.5 Archivo,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+h1{font-stretch:114%;font-weight:640;font-size:clamp(1.7rem,2.5vw,2.25rem);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+p{text-wrap:pretty}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px;border-radius:3px}
+header{background:var(--deep);color:#e9eff1;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px;padding-inline:clamp(18px,3vw,40px)}
+header a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em;text-decoration-thickness:1px}
+header .name{font-stretch:120%;font-weight:700;font-size:1.3rem;text-decoration:none}header :focus-visible{outline-color:var(--bone)}
+.stage{position:sticky;top:0;z-index:2;height:44svh;min-height:260px;background:var(--floor);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}.stage canvas:active{cursor:grabbing}
+.stage canvas:focus-visible{outline-offset:-4px}
+.tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.tools button{width:44px;height:44px;border:0;border-radius:6px;background:var(--deep);color:#fff;display:grid;place-items:center}.tools button:hover{background:var(--steel)}
+.tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.no{display:none;position:absolute;inset:0;place-content:center;padding:30px;text-align:center}.no p{max-width:38ch}
+.nogl .no.gl,.fail .no.file{display:grid}.nogl .tools,.fail .tools{display:none}
+.panel{padding:26px clamp(18px,3vw,40px) 44px}
+.panel>p{margin-top:10px;color:var(--soft)}
+.hint{font-size:.97rem}
+.btn{min-height:48px;padding:0 20px;border-radius:6px;border:0;background:var(--steel);color:#fff;font-weight:640}.btn:hover{background:#12435d}
+.btn.line{background:none;border:1.5px solid var(--ink);color:var(--ink)}.btn.line:hover{background:#dbe4e7}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--steel);margin:0;flex:none}
+dl{margin-top:22px;border-top:1px solid var(--line)}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}dd{margin:0;text-align:right;font-weight:640;font-variant-numeric:tabular-nums}
+@media(max-height:560px) and (max-width:899px){.stage{position:relative;height:78svh}}
+@media(min-width:900px){body{height:100svh;min-height:640px;display:grid;grid-template-rows:60px minmax(0,1fr)}main{display:grid;grid-template-columns:minmax(0,1fr) 430px;min-height:0}.stage{position:relative;height:auto}.panel{overflow:auto;padding:26px 34px 30px}}
+:root{--floor:#e8cfa6}
+fieldset{border:0;padding:0;margin-top:22px}legend{font-weight:640;padding:0;margin-bottom:4px}
+.check input[type=radio]{accent-color:var(--steel)}</style>
+</head>
+<body>
+<header><a class="name" href="../../index.html" aria-label="Jhon, portfolio">Jhon</a><a href="../../index.html">Back to the portfolio</a></header>
+<main>
+<div class="stage" id="stage" data-label="3D view of the turtle. Arrow keys turn it, plus and minus zoom, Home resets the view.">
+<div class="no gl"><p>This browser can’t show 3D graphics. The figures for the model are listed on this page.</p></div><div class="no file"><p>The model couldn’t be opened. Reload the page to try again.</p></div><div class="tools"><button type="button" data-view="left" aria-label="Turn left" title="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.500 10A8 8 0 1 1 4 13"/></svg></button><button type="button" data-view="right" aria-label="Turn right" title="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M19.500 10A8 8 0 1 0 20 13"/></svg></button><button type="button" data-view="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-view="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-view="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
+<div class="panel"><h1>Moss turtle</h1>
+<p>A creature for stylized games, light enough for phones. Drag to turn it, and pinch or scroll to zoom.</p>
+<fieldset><legend>Show</legend><label class="check"><input type="radio" name="mode" value="solid" checked>Finished model</label><label class="check"><input type="radio" name="mode" value="both">Model with wireframe</label><label class="check"><input type="radio" name="mode" value="wire">Wireframe only</label></fieldset>
+<label class="check"><input type="checkbox" id="spin">Turn slowly</label>
+<dl><div><dt>Triangles</dt><dd id="tris"></dd></div><div><dt>Materials</dt><dd id="mats"></dd></div><div><dt>Texture</dt><dd id="tex"></dd></div><div><dt>GLB file</dt><dd id="kb"></dd></div></dl>
+<p class="hint">Your browser reads these figures from the model file when the page opens.</p></div>
+</main>
+<script src="turtle.js"></script>
+</body>
+</html>

@@ -29,6 +29,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 #msg:empty{display:none}
 .note{font-size:.96rem}
+.home{justify-self:start;min-height:44px;display:inline-flex;align-items:center;font-size:.96rem;color:inherit;text-underline-offset:.2em}.home:hover{text-decoration-thickness:2px}
 .book{padding:clamp(20px,3vw,44px);padding-top:0}
 #hint{margin-bottom:16px;font-weight:600}
 #pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 28px;align-items:start}
@@ -52,6 +53,7 @@ figcaption button:hover{background:none;text-decoration-thickness:2px}
 <button class="go" id="pdf" type="button" disabled>Download the print file</button>
 <p id="msg" role="status"></p>
 <p class="note">PDF, US Letter with 0.125 inch bleed, 300 dpi. Clear photos with a simple background work best.</p>
+<a class="home" href="../../index.html">Jhon’s portfolio</a>
 </section>
 <section class="book" aria-label="Page preview"><p id="hint"></p><div id="pages"></div></section>
 </main>
@@ -132,15 +134,16 @@ function photoPage(p,k){const[c,x]=page(k),a=p.art,bw=W-2*MARGIN,bh=H-2*MARGIN,t
 function show(){const box=$('pages');box.textContent='';$('hint').textContent=sample?'These are example pages. Choose your own photos to replace them.':photos.length?photos.length+(photos.length===1?' photo':' photos')+' and a cover':'Choose photos to start your book.';
  const add=(c,t,i,p)=>{const f=document.createElement('figure'),cap=document.createElement('figcaption'),s=document.createElement('span');c.setAttribute('role','img');c.setAttribute('aria-label',t);s.textContent=t;cap.append(s);f.append(c);
   if(p){const m=document.createElement('canvas');m.width=180;m.height=Math.round(180*p.img.height/p.img.width);m.getContext('2d').drawImage(p.img,0,0,m.width,m.height);m.className='src';m.setAttribute('aria-hidden','true');f.append(m)}
-  if(i!=null&&!sample){const b=document.createElement('button');b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove '+t);b.onclick=()=>{photos.splice(i,1);show()};cap.append(b)}f.append(cap);box.append(f)};
+  if(i!=null&&!sample){const b=document.createElement('button');b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove '+t);b.onclick=()=>{photos.splice(i,1);$('msg').textContent='';show();(box.querySelectorAll('button')[Math.min(i,photos.length-1)]||$('file')).focus()};cap.append(b)}f.append(cap);box.append(f)};
  add(titlePage(.3),'Cover');photos.forEach((p,i)=>add(photoPage(p,.3),'Page '+(i+1),i,p));$('pdf').disabled=!photos.length}
 
 const load=(src,name)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(name));i.src=src});
 const tick=()=>new Promise(r=>setTimeout(r,20));
-async function addAll(list){const mine=++busy;let failed=[];for(const[src,name]of list){$('msg').textContent='Drawing '+name;await tick();try{const img=await load(src,name);photos.push({img,art:lineArt(img,+$('detail').value)})}catch(e){failed.push(name)}if(src.startsWith('blob:'))URL.revokeObjectURL(src)}
+// The example pages stop drawing as soon as someone picks their own photos, so the two never end up in one book.
+async function addAll(list,example){const mine=++busy;let failed=[];for(const[src,name]of list){if(example&&!sample)return;$('msg').textContent='Drawing '+name;await tick();try{const img=await load(src,name);if(example&&!sample)return;photos.push({img,art:lineArt(img,+$('detail').value)})}catch(e){failed.push(name)}if(src.startsWith('blob:'))URL.revokeObjectURL(src)}
  if(mine===busy)$('msg').textContent=failed.length?'Could not open: '+failed.join(', ')+'. Try a JPG or PNG.':'';show()}
-$('file').onchange=e=>{if(!e.target.files.length)return;if(sample){photos=[];sample=false}const l=[...e.target.files].map(f=>[URL.createObjectURL(f),f.name]);e.target.value='';addAll(l)};
-document.fonts.load('900 40px Grandstander').finally(()=>addAll(SAMPLES));
+$('file').onchange=e=>{if(!e.target.files.length)return;if(sample){photos=[];sample=false}$('pdf').disabled=true;const l=[...e.target.files].map(f=>[URL.createObjectURL(f),f.name]);e.target.value='';addAll(l)};
+document.fonts.load('900 40px Grandstander').finally(()=>addAll(SAMPLES,true));
 $('name').oninput=()=>{const f=document.querySelector('#pages canvas');if(f){const c=titlePage(.3);c.setAttribute('role','img');c.setAttribute('aria-label','Cover');f.replaceWith(c)}};
 $('detail').onchange=async()=>{if(!photos.length)return;$('msg').textContent='Redrawing';await tick();for(const p of photos)p.art=lineArt(p.img,+$('detail').value);show();$('msg').textContent=''};
 

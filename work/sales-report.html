@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monthly sales report: case study</title>
+<meta name="description" content="Turns a folder of messy sales exports into one clean Excel report, and lists every row it couldn’t use.">
+<meta property="og:title" content="Monthly sales report: case study"><meta property="og:description" content="Turns a folder of messy sales exports into one clean Excel report, and lists every row it couldn’t use."><meta property="og:type" content="website">
+<meta property="og:image" content="https://testzzu1-coder.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="dark"><header><div class="w bar"><a class="name" href="../index.html"><svg viewBox="84 76 226 258" width="24" height="27" aria-hidden="true"><path d="M236 84H303L259 262C248 306 219 326 186 326C151 326 128 306 114 274L94 226H160L173 256C178 267 188 266 191 254Z" fill="#e8cfa6"/></svg>Jhon</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#services">Prices</a><a class="navbtn" href="#contact">Contact</a></nav></div></header><div class="w top"><h1>A folder of messy exports, one report you can trust</h1><p>Every shop system exports sales differently: other column names, other date styles, commas for decimals, the same order in two files. This Python tool sorts that out and writes one Excel report.</p><div class="act"><a class="btn" href="../downloads/sample_sales_report.xlsx" download>Download a sample report</a></div></div></div>
+<main id="main"><div class="w"><div class="media "><figure><img src="../img/sales_full.jpg" width="1600" height="1040" alt="Sales report with totals, a table by month, best products and two charts"><figcaption>The summary sheet made from the sample data.</figcaption></figure></div>
+<div class="body"><div><h2>The task</h2><p>Replace the monthly job of copying exports into one spreadsheet by hand, without silently losing or double counting anything.</p><h2>What I built</h2><ul><li>Reads CSV and Excel files with different column names, date formats, currencies and decimal marks</li><li>Finds orders that appear in more than one export and counts them once</li><li>Counts refunds, however they are written</li><li>Lists every row it couldn’t use, with the file, the row number and the reason</li><li>A summary with two charts, a table by month and product, and all cleaned sales</li><li>Never changes the original files</li></ul><h2>Testing</h2><p>63 automated tests pass, including decimal commas, unclear dates, refunds, damaged files and a file with 150,000 rows. The sample totals match figures added up beforehand, and a separate script using another method gets the same result.</p><h2>Good to know</h2><p>Each currency has one rate for the whole report. A file with a million rows takes a couple of minutes.</p><h2>For your business</h2><p>Send me two or three real exports with private data removed, and I’ll set it up for your columns and the numbers you look at each month.</p></div>
+<aside aria-label="Project facts"><dl><div><dt>Type</dt><dd>Self-initiated project</dd></div><div><dt>Files</dt><dd>Python source, settings file, sample data and tests</dd></div><div><dt>Tools</dt><dd>Python, Excel</dd></div><div><dt>Code</dt><dd><a href="https://github.com/testzzu1-coder/monthly-sales-report">View on GitHub</a></dd></div></dl></aside></div>
+<p class="similar">Need something similar? <a href="#contact">Tell me about it</a></p>
+<div class="next"><a href="../index.html#work">All projects</a><a href="maintenance-tracker.html">Next: Maintenance tracker in Excel</a></div></div></main>
+<footer class="dark" id="contact"><div class="w"><h2>Tell me what you need built</h2>
+<p>Send a short description, any example files and your deadline. You’ll get a fixed price and a list of exactly what’s included.</p>
+<div class="act"><a class="btn" href="https://contra.com/jhonbuilds">Message me on Contra</a><span class="addr">contra.com/jhonbuilds</span></div>
+<blockquote><p>“We’re a small garage and need a page with our prices and opening hours. We have a logo and photos. Could it be ready by the 15th?”</p><p>That’s enough for me to send you a price.</p></blockquote>
+<p class="foot"><a href="../index.html">Home</a><a href="https://github.com/testzzu1-coder">Code on GitHub</a><a href="../Portfolio.pdf">Portfolio as PDF</a></p></div></footer>
+</body>
+</html>

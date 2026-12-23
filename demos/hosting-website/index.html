@@ -15,7 +15,7 @@ h1,h2,h3{line-height:1.12;letter-spacing:-.018em;text-wrap:balance}
 a{color:var(--link);text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .w{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
-.demo{background:var(--wash);font-size:.9rem;padding:7px 0;color:var(--mute)}
+.demo{background:var(--wash);font-size:.9rem;padding:7px 0;color:var(--mute)}.demo .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 32px}.demo a{padding-block:2px}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:8px 32px;min-height:68px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:1.32rem;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
 nav{display:flex;gap:clamp(16px,2.4vw,30px)}nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav a:hover{text-decoration:underline}
@@ -57,7 +57,7 @@ label.f{display:block;font-weight:600;margin-bottom:5px}
 label.f small{font-weight:400;color:var(--mute);font-size:.94rem}
 input.t,select,textarea{width:100%;min-height:48px;border:1px solid #7b858f;border-radius:0;background:#fff;color:inherit;font:inherit;padding:10px 12px}
 textarea{resize:vertical;display:block}
-[aria-invalid=true]{border:2px solid #b0201a!important}.err{color:#a01a15;margin-top:5px;font-size:.95rem}
+[aria-invalid=true]{border:2px solid #b0201a!important}.hint{margin-top:5px;font-size:.95rem}.err{color:#a01a15;margin-top:5px;font-size:.95rem}
 .send{min-height:52px;border:0;background:var(--ink);color:#fff;font-weight:700;padding:0 26px;justify-self:start}.send:hover{background:#323a43}
 #done{background:#dff0e2;padding:14px 16px}
 .paper{background:#fff;padding:clamp(20px,3.4vw,44px);box-shadow:0 1px 2px #14181d2e,0 14px 34px -18px #14181d59;align-self:start}
@@ -66,7 +66,7 @@ textarea{resize:vertical;display:block}
 .phead h3{font-size:1.5rem}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:26px}
 .meta div>span{display:block;color:var(--mute);font-size:.9rem}
-#pTo{white-space:pre-line;overflow-wrap:anywhere}.blank{color:#69727b}
+#pTo{white-space:pre-line}#pTo,#pRef{overflow-wrap:anywhere}.blank{color:#69727b}
 .paper th,.paper td{height:auto;padding:11px 0;vertical-align:top}.paper td{padding-left:16px}.paper thead th{padding:6px 0}.paper tbody th{padding-left:0}
 .paper tbody th small{display:block;font-weight:400;color:var(--mute);font-size:.94rem}
 .paper tfoot th,.paper tfoot td{border:0;padding-block:7px}.paper tfoot tr:first-child>*{padding-top:14px}
@@ -83,14 +83,14 @@ footer{border-top:1px solid var(--ink);padding:26px 0 40px;color:var(--mute)}
 .plans thead{display:none}.plans,.plans tbody,.plans caption{display:block}
 .plans tr{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px;border-bottom:1px solid var(--line)}.plans caption{border-bottom:1px solid var(--ink)}
 .plans td,.plans th{height:auto;border:0;padding:0!important}.plans td:not(.price):not(.go){grid-column:1;color:#3d454e;line-height:1.4}.plans td[data-l]::before{content:attr(data-l) " "}
-.plans .price{grid-column:2;grid-row:1}.plans .go{grid-column:2;grid-row:2/6;align-self:end;width:auto}
+.plans .price{grid-column:2;grid-row:1}.plans .price::after{content:" per month";font-weight:400;font-size:.9rem}.plans .go{grid-column:2;grid-row:2/6;align-self:end;justify-self:end;width:auto}
 .seg{width:100%}.seg label{flex:1}.seg span{justify-content:center;padding:0 8px;text-align:center}.bar fieldset{width:100%}
 nav a:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body id="top">
-<p class="demo"><span class="w" style="display:block">Design demo. Halden Hosting isn’t a real company, and its plans, prices and terms are examples.</span></p>
+<p class="demo"><span class="w"><span>Design demo. Halden Hosting isn’t a real company, and its plans, prices and terms are examples.</span><a href="../../index.html">Jhon’s portfolio</a></span></p>
 <header><div class="w"><a class="logo" href="#top">Halden Hosting</a><nav aria-label="Main"><a href="#plans">Servers</a><a href="#places">Locations</a><a href="#order">Order</a></nav></div></header>
 <main>
 <div class="w open"><h1>Servers for companies that pay by invoice</h1><p>Virtual and dedicated servers in three locations. Order without a card, get an invoice the same working day, and pay by bank transfer.</p></div>
@@ -103,7 +103,7 @@ nav a:nth-child(2){display:none}}
 <section id="order"><div class="w"><h2>Order by invoice</h2>
 <div class="desk">
 <form id="f" novalidate>
-<div class="two"><div><label class="f" for="plan">Server</label><select id="plan"></select></div><div><label class="f" for="loc">Location</label><select id="loc"></select></div></div>
+<div class="two"><div><label class="f" for="plan">Server</label><select id="plan"></select></div><div><label class="f" for="loc">Location</label><select id="loc" aria-describedby="locNote"></select><p class="hint" id="locNote" role="status"></p></div></div>
 <div><label class="f" for="os">Operating system</label><select id="os"></select></div>
 <div class="two"><div><label class="f" for="name">Company or name</label><input class="t" id="name" autocomplete="organization" required></div><div><label class="f" for="email">Email for invoices</label><input class="t" id="email" type="email" autocomplete="email" required></div></div>
 <div><label class="f" for="addr">Billing address</label><textarea id="addr" rows="3" autocomplete="street-address" required></textarea></div>
@@ -152,8 +152,10 @@ for(const g of SHOP.groups){const t=el('table',null,'plans'),h=el('thead'),hr=el
   const k=el('button','Order','pick');k.type='button';k.setAttribute('aria-label','Order '+p.name);k.onclick=()=>{sel=p.id;draw();$('order').scrollIntoView();$('plan').focus({preventScroll:true})};const g1=el('td',null,'go');g1.append(k);r.append(el('td',null,'n price'),g1);b.append(r)}$('tables').append(t);
  const o=el('optgroup');o.label=g.name;g.plans.forEach(p=>{const q=el('option',p.name);q.value=p.id;o.append(q)});$('plan').append(o)}
 SHOP.locations.forEach(l=>{$('loc').append(el('option',l.city));const r=el('tr');r.append(Object.assign(el('th',l.city),{scope:'row'}),el('td',l.vps),el('td',l.ded));$('cities').append(r)});SHOP.systems.forEach(s=>$('os').append(el('option',s)));
-function draw(){const p=by(sel),t=SHOP.terms[term],base=p.price*t.m,off=Math.round(base*t.off)/100,total=base-off;
+function draw(){$('done').hidden=true;const p=by(sel),place=SHOP.locations.find(l=>l.city===$('loc').value),stock=SHOP.groups[0].plans.includes(p)?place.vps:place.ded,t=SHOP.terms[term],base=p.price*t.m,off=Math.round(base*t.off)/100,total=base-off;
  for(const q of plans){const r=$('r-'+q.id);r.classList.toggle('on',q.id===sel);r.querySelector('.price').textContent=money(q.price*(100-t.off)/100)}
+ // Servers that aren't in stock can still be requested, with a note under the location.
+ $('locNote').textContent=stock==='Available'?'':p.name+' in '+place.city+' is on request. We confirm the date before sending an invoice.';
  $('plan').value=sel;const to=[$('name').value.trim(),$('addr').value.trim(),$('vat').value.trim()&&'VAT '+$('vat').value.trim()].filter(Boolean).join('\n');$('pTo').textContent=to||'Your company details';$('pTo').className=to?'':'blank';
  $('pRef').textContent=$('po').value.trim()?'Reference: '+$('po').value.trim():'';
  $('pItem').textContent=p.name+', '+(t.m===1?'1 month':t.m+' months');$('pSpec').textContent=[p.cpu,p.ram,p.disk].join(', ')+'. '+$('loc').value+', '+$('os').value+'.';$('pBase').textContent=money(base);
@@ -162,7 +164,7 @@ $('plan').onchange=e=>{sel=e.target.value;draw()};for(const i of['loc','os'])$(i
 const need={name:'Enter the company or person to invoice.',email:'Enter an email address, like accounts@example.com.',addr:'Enter the billing address.'};
 $('f').onsubmit=e=>{e.preventDefault();document.querySelectorAll('.err').forEach(x=>x.remove());$('done').hidden=true;let first;
  for(const k in need){const i=$(k),bad=!i.value.trim()||!i.checkValidity();if(!bad){i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby');continue}i.setAttribute('aria-invalid','true');const d=el('div',need[k],'err');d.id=k+'-e';i.after(d);i.setAttribute('aria-describedby',d.id);first=first||i}
- if(first)return first.focus();$('done').hidden=false;$('done').textContent='This is a demo, so nothing was sent. On a live site, this request for '+by(sel).name+' at '+money(draw())+' would now be in the owner’s inbox.'};
+ if(first)return first.focus();const total=draw();$('done').hidden=false;$('done').textContent='This is a demo, so nothing was sent. On a live site, this request for '+by(sel).name+' at '+money(total)+' would now be in the owner’s inbox.'};
 </script>
 </body>
 </html>

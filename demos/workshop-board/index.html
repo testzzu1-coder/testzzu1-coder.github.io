@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-toPu+xzbIknBJ3s0UskdCMDn1SRD/yTJs/sT0AtaIQo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Workshop day board: prototype</title>
 <meta name="description" content="A clickable prototype of a day board for a three-stand bike workshop. Self-initiated concept with example data.">
@@ -443,7 +444,7 @@ const vis=e=>e&&e.getClientRects().length;
 const pickF=k=>k&&[...document.querySelectorAll('[data-f],[data-a]')].find(e=>(e.dataset.f||e.dataset.a)===k&&vis(e));
 function draw(){
   const r=route(),key=location.hash;
-  if((r.a==='job'||r.a==='extra')&&!S.jobs[r.b]||r.a==='extra'&&!whereIs(S,r.b)){location.replace('#');return}
+  if((r.a==='job'||r.a==='extra')&&!Object.hasOwn(S.jobs,r.b)||r.a==='extra'&&!whereIs(S,r.b)){location.replace('#');return}
   const fresh=key!==shown,ae=document.activeElement,fk=ae?.dataset?.f||ae?.dataset?.a,sel=ae?.tagName==='INPUT'&&ae.type==='text'?[ae.selectionStart,ae.selectionEnd]:null;
   if(fresh){if(r.a==='extra'&&D?.id!==r.b||r.a!=='extra')D=r.a==='extra'?{id:r.b,sel:new Set,other:{on:false,n:'',min:'30',price:'25'},ans:null,plan:0}:null;
     if(r.a==='new')N={name:'',phone:'',bike:'',work:null,ebike:false,time:null,stand:r.b||null,err:{}};H=null;moving=false}
